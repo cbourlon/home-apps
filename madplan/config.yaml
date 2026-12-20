@@ -1,0 +1,28 @@
+# madplan as a Home Assistant app (B20–B23). The image is built from the private madplan repo
+# by GitHub Actions; this description is all the public home-apps repo holds (ADR 0002).
+name: madplan
+version: "0.1.0"
+slug: madplan
+description: Familiens madplan, opskrifter og indkøbsliste
+arch:
+  - amd64
+image: ghcr.io/cbourlon/madplan
+init: true
+# The Tailscale app gives madplan its own address, https://madplan.<tailnet>.ts.net, by pointing
+# at this port (B23). No Ingress: the family uses madplan without a Home Assistant login (FM22).
+ports:
+  8081/tcp: 8081
+ports_description:
+  8081/tcp: madplan (for the Tailscale app)
+watchdog: "http://[HOST]:[PORT:8081]/health"
+# Hot backups stay safe: a clean SQLite snapshot first, the live files left out (B22, ADR 0001).
+backup: hot
+backup_pre: python -m madplan snapshot
+backup_exclude:
+  - "madplan.db"
+  - "madplan.db-wal"
+  - "madplan.db-shm"
+options:
+  demo: false
+schema:
+  demo: bool
