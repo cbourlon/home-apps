@@ -1,7 +1,7 @@
 # Geografi as a Home Assistant app (B17). The image is built from the private geography-for-kids repo
 # by GitHub Actions; this description is all the public home-apps repo holds.
 name: Geografi
-version: "0.1.0"
+version: "0.1.1"
 slug: geografi
 description: Geografispil for børnene, på dansk og fransk
 arch:
