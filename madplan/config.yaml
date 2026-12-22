@@ -1,7 +1,7 @@
 # madplan as a Home Assistant app (B20–B23). The image is built from the private madplan repo
 # by GitHub Actions; this description is all the public home-apps repo holds (ADR 0002).
 name: madplan
-version: "0.1.0"
+version: "0.1.1"
 slug: madplan
 description: Familiens madplan, opskrifter og indkøbsliste
 arch:
